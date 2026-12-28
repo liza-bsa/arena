@@ -86,8 +86,29 @@ Ajouter un dictionnaire dans `src/i18n/` (voir `en.ts`), l'enregistrer dans `src
 
 ### Hébergement statique (GitHub Pages)
 
-`BrowserRouter` utilise des routes HTML5. Sur GitHub Pages, sans réécriture d'URL, remplacer dans `src/main.tsx` :
-`BrowserRouter` → `HashRouter`. Build : `npm run build`, publier le contenu de `dist/`.
+L'application est prête pour GitHub Pages :
+
+- `base: './'` dans `vite.config.ts` : les assets sont chargés en chemins relatifs (fonctionne en sous-dossier `/arena/`).
+- `HashRouter` dans `src/main.tsx` : les routes sont du type `/#/marches`, donc **aucune réécriture d'URL** n'est nécessaire.
+- `public/.nojekyll` : empêche GitHub de traiter le site avec Jekyll.
+
+#### Déploiement automatique (recommandé)
+
+Le workflow `.github/workflows/deploy.yml` construit le site et publie `dist/` sur la branche **`gh-pages`** à chaque
+push. Pour l'activer :
+
+1. Dans le dépôt → **Settings → Pages** → **Source** : choisir **Deploy from a branch**.
+2. Branche : **`gh-pages`**, dossier : **`/ (root)`** → Enregistrer.
+3. Attendre l'exécution du workflow « Deploy to GitHub Pages » (onglet Actions).
+
+Le site est alors accessible sur `https://liza-bsa.github.io/arena/`.
+
+#### Déploiement manuel
+
+```bash
+npm run build
+npx gh-pages -d dist   # ou publier le contenu de dist/ sur la branche choisie
+```
 
 ## 5. Légal
 

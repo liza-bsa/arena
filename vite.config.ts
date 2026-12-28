@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  // Base relative : fonctionne sur GitHub Pages (sous-dossier /arena/) comme
+  // sur n'importe quel hébergement statique, sans configuration.
+  base: './',
   server: {
     host: '0.0.0.0',
     port: 5173,

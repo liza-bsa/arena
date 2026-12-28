@@ -14,9 +14,10 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <I18nProvider>
       <MarketProvider>
-        <BrowserRouter>
+        {/* HashRouter : compatible GitHub Pages (pas de réécriture d'URL côté serveur). */}
+        <HashRouter>
           <App />
-        </BrowserRouter>
+        </HashRouter>
       </MarketProvider>
     </I18nProvider>
   </React.StrictMode>,
