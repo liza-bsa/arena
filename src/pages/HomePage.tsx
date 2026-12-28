@@ -79,6 +79,12 @@ export function HomePage() {
   );
   const featured = useMemo(() => analyses.slice(0, 6), [analyses]);
   const btc = snapshot?.assets.find((a) => a.asset.id === 'btc');
+  const btcCandles = useMemo(() => {
+    if (!btc) return [];
+    if (btc.candles.length) return btc.candles.slice(-180);
+    // Repli visuel en mode « ligne » : les clôtures seules ne sont pas des OHLC inventés.
+    return btc.daily.slice(-180).map((p) => ({ t: p.t, o: p.c, h: p.c, l: p.c, c: p.c, v: 0 }));
+  }, [btc]);
   const positive = analyses.filter((a) => (a.change1d ?? 0) > 0).length;
   const negative = analyses.length - positive;
 
@@ -173,7 +179,7 @@ export function HomePage() {
               action={<Badge tone={(analyses.find((a) => a.assetId === 'btc')?.change1d ?? 0) >= 0 ? 'up' : 'down'}>{fmtPct(analyses.find((a) => a.assetId === 'btc')?.change1d ?? 0, 2, true)}</Badge>}
             />
             <CardBody>
-              {btc && btc.candles.length ? <PriceChart candles={btc.candles.slice(-180)} height={260} /> : <div className="h-[260px] rounded-xl bg-night-800" />}
+              {btcCandles.length ? <PriceChart candles={btcCandles} height={260} /> : <div className="h-[260px] rounded-xl bg-night-800" />}
             </CardBody>
           </Card>
           <div className="space-y-4">

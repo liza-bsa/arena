@@ -22,6 +22,7 @@ export function AssetDetailPage() {
   const stats = useMemo(() => (snap ? summarize(snap.daily.map((p) => p.c), 252) : null), [snap]);
   const [range, setRange] = useState('180');
   const [mode, setMode] = useState<'area' | 'candles'>('area');
+  const canCandles = snap?.ohlc ?? false;
   const watchlist = useWatchlist();
   const toggleFavorite = useStore((s) => s.toggleFavorite);
   const user = useStore((s) => s.user);
@@ -130,7 +131,7 @@ export function AssetDetailPage() {
       <Card>
         <CardHeader
           title="Historique des prix"
-          subtitle="Clôtures quotidiennes, EUR."
+          subtitle={canCandles ? 'Chandeliers réels, EUR.' : 'Clôtures, EUR — les données OHLC réelles ne sont pas disponibles pour cet actif.'}
           action={
             <div className="flex items-center gap-2">
               <Tabs
@@ -143,15 +144,17 @@ export function AssetDetailPage() {
                   { id: '365', label: '1 A' },
                 ]}
               />
-              <Button variant="outline" size="sm" onClick={() => setMode(mode === 'area' ? 'candles' : 'area')}>
-                {mode === 'area' ? 'Bougies' : 'Ligne'}
-              </Button>
+              {canCandles ? (
+                <Button variant="outline" size="sm" onClick={() => setMode(mode === 'area' ? 'candles' : 'area')}>
+                  {mode === 'area' ? 'Bougies' : 'Ligne'}
+                </Button>
+              ) : null}
             </div>
           }
         />
         <CardBody>
           {snap && candles.length ? (
-            <PriceChart candles={candles} mode={mode} height={340} />
+            <PriceChart candles={candles} mode={canCandles ? mode : 'area'} height={340} />
           ) : (
             <Skeleton className="h-[340px] w-full" />
           )}

@@ -32,6 +32,7 @@ function makeSnapshot(assetId: string): AssetSnapshot {
     daily: daily.map((c) => ({ t: c.t, c: c.c, v: c.v })),
     candles: daily,
     hourly: hourly.map((c) => ({ t: c.t, c: c.c, v: c.v })),
+    ohlc: true,
     updatedAt: Date.now(),
   };
 }
